@@ -6,7 +6,7 @@
   "type": "commonjs",
   "scripts": {
     "build": "node build.cjs",
-    "test": "node --test tests/core.test.cjs"
+    "test": "node --test tests/core.test.cjs tests/release.test.cjs"
   },
   "engines": {
     "node": ">=18"

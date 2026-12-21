@@ -22,7 +22,7 @@ const Fretflint = (() => {
   function parseSong(raw) {
     if(typeof raw!=='string') throw Error('The chart must be plain text.');
     if(raw.length>limits.chars) throw Error('Keep the chart under 30,001 characters.');
-    if(raw.startsWith('FRETFLINT PLAY SHEET')) throw Error('This is an exported play sheet. Open the original concert chart or a saved session instead.');
+    if(raw.trimStart().startsWith('FRETFLINT PLAY SHEET')) throw Error('This is an exported play sheet. Open the original concert chart or a saved session instead.');
     const rows=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
     if(rows.length>limits.lines) throw Error('Use at most 400 lines per chart.');
     const warnings=[],lines=[],unique=new Map();

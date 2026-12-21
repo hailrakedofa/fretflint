@@ -4,7 +4,7 @@
   const e=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;};
   const svgEl=(tag,a={})=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(a))n.setAttribute(k,v);return n;};
   let state={...F.demo},song=null,rank=[],recommended=0,fret=0,page=0,dirty=false;
-  const totals=s=>s+' chord change'+(s===1?'':'s');
+  const totals=s=>s+' chord cue'+(s===1?'':'s');
   const showChord=(c,n=0)=>F.pretty(F.format(F.transpose(c,n),state.spelling));
   const tell=t=>{$('message').textContent=t;};
   const opt=(sel,val,txt)=>{const a=e('option','',txt);a.value=val;sel.append(a);};
@@ -62,7 +62,7 @@
     const buttons=rank.map(p=>{
       const b=e('button','fretchoice');b.type='button';b.dataset.fret=p.fret;
       b.setAttribute('aria-pressed',String(p.fret===fret));
-      b.setAttribute('aria-label',(p.fret?'Capo fret '+p.fret:'No capo')+', '+p.open+' of '+song.keys+' open chord changes'+(p.fret===recommended?', recommended':''));
+      b.setAttribute('aria-label',(p.fret?'Capo fret '+p.fret:'Fret 0, no capo')+', '+p.open+' of '+song.keys+' open chord cues'+(p.fret===recommended?', recommended':''));
       const well=e('span','barwell');well.setAttribute('aria-hidden','true');const bar=e('i');bar.style.setProperty('--score',(song.keys?100*p.open/song.keys:0)+'%');well.append(bar);
       b.append(well,e('span','',p.fret));return b;
     });
@@ -72,7 +72,7 @@
   function choose(n){state.fret=n;dirty=true;page=0;render();$('fretRail').querySelector('[data-fret="'+fret+'"]')?.focus({preventScroll:true});}
   $('fretRail').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)choose(Number(b.dataset.fret));});
   $('fretRail').addEventListener('keydown',ev=>{if(!ev.target.closest('button'))return;const next=({ArrowLeft:fret-1,ArrowRight:fret+1,Home:0,End:state.max})[ev.key];if(next===undefined)return;ev.preventDefault();choose(Math.max(0,Math.min(state.max,next)));});
-  function shiftText(){return state.shift===0?'Original pitch preserved':(state.shift>0?'Up ':'Down ')+Math.abs(state.shift)+' semitone'+(Math.abs(state.shift)===1?'':'');}
+  function shiftText(){return state.shift===0?'Original pitch preserved':(state.shift>0?'Up ':'Down ')+Math.abs(state.shift)+' semitone'+(Math.abs(state.shift)===1?'':'s');}
   function render(){
     let err='';try{song=F.parseSong(state.raw);rank=F.positions(song,state.shift,state.max);recommended=F.best(rank).fret;fret=state.fret===null?recommended:state.fret;}catch(ex){err=ex.message;song=null;}
     $('invalid').hidden=!err;$('invalid').textContent=err;$('results').hidden=!!err;

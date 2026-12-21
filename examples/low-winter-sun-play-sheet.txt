@@ -1,0 +1,18 @@
+FRETFLINT PLAY SHEET
+Low Winter Sun
+Capo: 1 | Sounding shift: 0 semitone(s)
+Chord symbols below are shapes relative to the capo.
+
+[Verse 1]
+[G]Keys in the bowl, [D]boots by the door,
+[Em]Low winter sun on the [C]kitchen floor.
+
+[Chorus]
+[G]Hold that note till the [D]streetlights glow,
+[Em]Count me in and [C]take it slow.
+
+SHAPE GUIDE  ·  low E to high e, relative to capo
+G  3 2 0 0 0 3  |  sounds Ab
+D  × × 0 2 3 2  |  sounds Eb
+Em  0 2 2 0 0 0  |  sounds Fm
+C  × 3 2 0 1 0  |  sounds Db

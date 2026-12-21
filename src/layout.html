@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Find easier guitar chords without changing your song's sounding key. Compare capo positions and print a chord sheet with fretting diagrams, entirely offline.">
+<meta name="color-scheme" content="light"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><title>Fretflint · Offline guitar capo planner</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to workbench</a>
+<header class="mast">
+  <div class="wrap mastrow"><div class="wordmark"><svg class="sigil" viewBox="0 0 36 32" aria-hidden="true"><path d="M2 26 12 6h5L7 26zm10 0L22 6h5L17 26zm10 0L32 6h3L25 26z" fill="currentColor"/></svg><span>Fretflint</span></div><span class="edition"><i></i> OFFLINE GUITAR TOOLS</span><a href="#guide" id="guideLink">Field notes <span aria-hidden="true">↘</span></a></div>
+</header>
+<main class="wrap" id="workspace">
+  <div class="intro">
+    <div><div class="kicker">STANDARD TUNING <span>/</span> SIX STRINGS</div><h1>Capo workbench<span>.</span></h1><p>Find easier shapes without changing the sound of your song.</p></div>
+    <button class="primary" id="editBtn" type="button" aria-expanded="false" aria-controls="editor"><span aria-hidden="true">✎</span> Edit song</button>
+  </div>
+  <section id="editor" hidden aria-labelledby="inputTitle">
+    <div class="editorhead"><div><div class="kicker">SOURCE MATERIAL</div><h2 id="inputTitle">Your concert chart</h2></div><button type="button" id="doneBtn">Close editor</button></div>
+    <div class="editorbody"><div><label for="titleInput">Song title</label><input id="titleInput" maxlength="100" type="text" autocomplete="off">
+    <label for="chartInput">Chords and lyrics</label><textarea id="chartInput" rows="8" maxlength="30000" spellcheck="false" aria-describedby="syntaxHint"></textarea>
+    <p class="hint" id="syntaxHint">Put sounding chords in brackets: <code>[Ab]Keys by the [Eb]door</code>. Use <code>[Verse 1]</code> or <code>[Chorus]</code> for sections.</p></div>
+    <div class="filetools"><h3>Local files</h3><p>Open a UTF-8 text chart or a Fretflint session. Your files never leave this browser.</p>
+      <input type="file" id="importFile" accept=".txt,.cho,.chopro,.json,text/plain,application/json" hidden><button id="openFile" type="button">Open local file…</button>
+      <button id="saveFile" type="button">Save editable session</button><button id="demoBtn" class="linkbtn" type="button">Restore example</button><p class="hint">Edits stay in this tab until you save a session.</p>
+    </div></div>
+  </section>
+  <p role="status" id="message" aria-live="polite"></p>
+  <div id="invalid" role="alert" hidden></div>
+  <div id="results">
+    <section class="stage" aria-label="Selected capo position and shape diagrams">
+      <div class="stageleft"><span class="signal" id="modeWord">RECOMMENDED</span><div class="frethead"><span class="fretNum" id="fretNum">01</span><span>CAPO<br>FRET</span></div><div class="stagefoot"><span class="pin" aria-hidden="true"></span><span id="stageHint">Original pitch preserved</span></div></div>
+      <div class="shapepanel"><div class="panelhead"><div><div class="stagekicker">THE SHAPE RACK</div><h2 id="rackName">Play these shapes</h2></div><div id="rackMeta"></div></div>
+        <div id="rack" aria-label="Voicing diagrams"></div>
+        <p class="legend" id="rackLegend">Low E → high e <b>·</b> ○ open <b>·</b> × muted</p>
+        <div id="pages" hidden><button type="button" id="rackPrev" aria-label="Previous diagrams">←</button><span id="pageLabel"></span><button type="button" id="rackNext" aria-label="Next diagrams">→</button></div>
+      </div>
+    </section>
+    <div class="benchgrid">
+      <section class="compare" aria-labelledby="compareTitle">
+        <div class="kicker">01 <span>/</span> EXPLORE</div><h2 id="compareTitle">Compare positions</h2>
+        <p class="desc">Choose a fret to see its chord shapes. Taller bars mean more open shapes.</p>
+        <div id="fretRail" aria-label="Available capo positions"></div>
+        <div class="railkey"><span><i></i> Open chord cues</span><b id="openScore"></b></div>
+        <div class="summaryline" id="scoreLine"></div>
+        <button type="button" id="autoBtn" class="linkbtn">Use recommended position</button>
+        <div class="settings">
+          <div><label for="shift">Sounding shift</label><select id="shift"></select></div>
+          <div><label for="max">Highest capo</label><select id="max"></select></div>
+          <div><label for="spelling">Note spelling</label><select id="spelling"><option value="flat">Flats (♭)</option><option value="sharp">Sharps (♯)</option></select></div>
+        </div>
+      </section>
+      <section class="sheet" aria-labelledby="sheetTitle"><div class="sheettop"><div class="kicker">02 <span>/</span> PLAY SHEET</div><span id="sheetTag" class="sheetTag"></span></div>
+        <h2 id="sheetTitle"></h2><p class="sheetSub" id="sheetSub"></p>
+        <div id="lyrics" aria-label="Rewritten chart"></div>
+        <div id="issues" hidden></div>
+        <div class="exports"><button type="button" id="printBtn">Print / PDF</button><button type="button" id="textBtn">Download play sheet</button></div>
+      </section>
+    </div>
+  </div>
+  <details id="guide"><summary>Field notes <span>How the workbench works</span></summary><div>
+    <h3>The capo is not a key change.</h3><p>On a guitar in E A D G B E tuning, a capo raises every string by a semitone per fret. Fretflint lowers the written shapes by the same amount, including slash bass notes. Only the <strong>Sounding shift</strong> control changes the final pitch.</p>
+    <h3>How positions are ranked</h3><p>Each chord occurrence scores 0 for an open voicing, 1 for a movable power shape, 2 for a closed grip, or 4 without a known diagram. The lowest total wins; ties choose the lowest fret. These are heuristics, not a measure of your hands. An open shape can still be a stretch.</p>
+    <h3>Reading diagrams</h3><p>Strings run from low E on the left to high e on the right. A circle is an open string, × is muted. Dots show where to fret relative to the capo, not finger numbers. A small fret number marks a diagram starting above fret 1. Missing shapes stay on the play sheet; Fretflint never substitutes a different chord.</p>
+    <h3>Input and privacy</h3><p>Write chords inside square brackets. Major, minor, sevenths, several extensions, slash basses, and common section labels are supported. This is not a full ChordPro reader. Unrecognized bracketed symbols must be fixed before play-sheet export. Text edits are not autosaved. No sign-in, analytics, or network access.</p>
+  </div></details>
+  <footer><span>Fretflint <b> / </b> Guitar workbench</span><span>MADE FOR REHEARSAL</span></footer>
+</main>
+<section id="printArea"></section>
+<script>@@CORE@@</script><script>@@VIEW@@</script>
+</body></html>

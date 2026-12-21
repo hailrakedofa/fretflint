@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Find easier guitar chords without changing your song's sounding key. Compare capo positions and print a chord sheet with fretting diagrams, entirely offline.">
+<meta name="color-scheme" content="light"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><title>Fretflint · Offline guitar capo planner</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f2f0e6;--ink:#182e26;--forest:#193c30;--wax:#dced9e;--line:#c8cabc;--muted:#526258;--cream:#fffdf5;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif;font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);scroll-behavior:smooth}
+body{margin:0}button,a,input,select,textarea,summary{touch-action:manipulation}button,input,select,textarea{font:inherit;color:inherit}
+button{border:1px solid #a6ad9f;border-radius:5px;background:var(--cream);font-size:.86rem;font-weight:650;min-height:40px;padding:8px 15px;cursor:pointer}button:hover:not(:disabled){background:#e8e8d9;border-color:#586c5e}button:disabled{opacity:.58;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9b4e20;outline-offset:3px}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}[hidden]{display:none!important}.wrap{width:min(1168px,calc(100% - 80px));margin:auto}.mast{border-bottom:1px solid var(--line)}.mastrow{display:flex;align-items:center;gap:23px;min-height:65px}.wordmark{display:flex;align-items:center;gap:9px;font:italic 700 29px/1 var(--serif);letter-spacing:-1.7px}.sigil{width:31px;height:32px}.edition,.mastrow a,.kicker,.stagekicker,.signal,.panelhead #rackMeta,.stagefoot,.fretchoice,.railkey,.sheetTag,.sheetSub,.chordtext,.sectionname,#pages,footer>span:last-child{font-family:var(--mono)}.edition{font-size:.63rem;letter-spacing:.11em;color:var(--muted);display:flex;align-items:center;gap:9px}.edition i,.pin,.railkey i{width:7px;height:7px;background:#677f23;display:inline-block;border-radius:50%}.mastrow a{margin-left:auto;font-size:.75rem;text-decoration:none}.mastrow a:hover{text-decoration:underline}.skip{position:absolute;left:8px;top:-60px;background:var(--cream);padding:8px;z-index:2}.skip:focus{top:5px}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px 0 26px}.kicker,.stagekicker,.signal{font-size:.66rem;font-weight:700;letter-spacing:.12em;line-height:1.5}.kicker{color:#536458}.kicker span{color:#7d885a;padding:0 4px}h1,h2,h3,p{margin:0}h1,.compare h2,.sheet h2,#inputTitle,.shapepanel h2{font-family:var(--serif);font-weight:500}h1{font-size:clamp(2.6rem,5.5vw,4.15rem);line-height:1.02;letter-spacing:-.057em;margin:7px 0}h1 span{color:#657c21}.intro p,.desc,.hint,.filetools p,#guide p,.sheetSub{color:var(--muted)}.intro p{font-size:.97rem}.primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-color:var(--forest);background:var(--forest);color:var(--cream);min-height:44px;padding:8px 21px}.primary:hover:not(:disabled){background:#285541;color:white}.primary span{font-size:1.2rem}.stage{position:relative;display:grid;grid-template-columns:minmax(210px, .71fr) minmax(0,1.85fr);border-radius:11px;overflow:hidden;background:#193b2f;color:var(--cream)}.stageleft{padding:25px 27px 18px;position:relative;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid #506859;isolation:isolate}.stageleft:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(105deg,transparent 0 15px,#edf7d409 15.5px 16px,transparent 16.5px 34px)}.signal{color:#d7eba3;align-self:flex-start;display:inline-flex;align-items:center;gap:8px}.signal:before{content:"";width:14px;height:2px;background:var(--wax)}.frethead{display:flex;align-items:flex-end;gap:12px;padding:2px 0 6px}.fretNum{font:italic 400 clamp(5.7rem,9vw,8rem)/.95 var(--serif);letter-spacing:-.105em;color:var(--wax);padding-right:.09em}.frethead>span:last-child{font:700 .71rem/1.35 var(--mono);letter-spacing:.08em;color:#e6ebd8;margin:0 0 12px}.stagefoot{display:flex;align-items:center;gap:8px;color:#d7e2d3;font-size:.68rem}.pin{background:var(--wax);flex:0 0 6px;height:6px}.shapepanel{padding:21px 25px 20px;min-width:0}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}.stagekicker{color:#b9cba8}.shapepanel h2{font-size:1.62rem;line-height:1.15;letter-spacing:-.035em}.panelhead #rackMeta{font-size:.68rem;color:#d7e2ce;white-space:nowrap}#rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.diag{border:1px solid #546c5f;background:#234437;border-radius:5px;padding:9px 9px 5px;display:grid;grid-template-columns:1fr;align-items:center;min-width:0}.diag h3{color:#f7f5e5;font:600 1.37rem/1.1 var(--serif);overflow-wrap:anywhere;letter-spacing:-.035em}.diag p{color:#c9dbc5;font: .62rem/1.5 var(--mono)}.gdiagram{width:100%;height:74px;display:block;color:#e4e9cf}.nodg{font: .62rem/1.4 var(--mono);color:#d7e2ce;min-height:74px;display:flex;align-items:center}#pages{display:flex;align-items:center;justify-content:flex-end;gap:9px;font-size:.7rem;margin-top:8px}#pages button{min-height:30px;padding:0 8px;color:var(--ink)}
+.benchgrid{display:grid;grid-template-columns:.93fr 1.42fr;gap:27px;margin:26px 0}.compare{padding:15px 3px 8px 0;min-width:0}.compare h2,.sheet h2,#inputTitle{font-size:clamp(1.65rem,3.5vw,2.45rem);letter-spacing:-.045em;line-height:1.15;margin:4px 0 8px}.desc{font-size:.86rem;max-width:38ch}.sheet{min-width:0;background:var(--cream);border:1px solid var(--line);border-radius:7px;padding:21px 24px;box-shadow:0 3px 0 #dcded0}.sheettop{display:flex;align-items:center;justify-content:space-between;gap:12px}.sheetTag{color:var(--forest);font-size:.68rem;font-weight:700;letter-spacing:.045em;border:1px solid #abb79b;border-radius:2px;padding:2px 6px;white-space:nowrap}.sheet h2{overflow-wrap:anywhere;margin:4px 0}.sheetSub{font-size:.7rem}.sheetSub:after{content:"";display:block;border-top:1px solid #ced0c2;margin:12px 0}.exports{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #d5d8c9;padding-top:14px;margin-top:15px}.exports button{font-size:.78rem;min-height:36px;padding:5px 12px}
+#fretRail{margin:21px 0 9px;display:grid;grid-template-columns:repeat(auto-fit,minmax(33px,1fr));gap:4px;align-items:end}.fretchoice{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:5px 2px;gap:5px;background:transparent;min-height:71px;min-width:0;border:1px solid #b8bfad;font-size:.7rem}.fretchoice .barwell{height:28px;width:9px;background:#dfe2d1;display:flex;align-items:flex-end}.fretchoice .barwell i{display:block;width:100%;height:var(--score);background:#6a813e}.fretchoice[aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest);box-shadow:0 2px 0 #93aa60}.fretchoice[aria-pressed=true] .barwell{background:#335744}.fretchoice[aria-pressed=true] .barwell i{background:var(--wax)}.fretchoice[aria-pressed=true]:hover:not(:disabled){background:#315d47}.railkey{display:flex;justify-content:space-between;align-items:center;gap:9px;color:#536250;font-size:.64rem;margin-bottom:7px}.railkey span{display:flex;align-items:center;gap:5px}.railkey i{border-radius:1px}.railkey b{color:var(--ink)}.summaryline{font-size:.78rem;color:var(--muted)}.linkbtn{border:0;background:none;text-align:left;padding:3px 0;font-size:.77rem;text-decoration:underline;text-underline-offset:3px;min-height:28px}.linkbtn:hover:not(:disabled){background:none}.linkbtn:disabled{opacity:.75;text-decoration:none}.settings{display:grid;grid-template-columns:1.15fr .85fr 1fr;gap:8px;border-top:1px solid var(--line);padding-top:13px;margin-top:12px}.settings label,#editor label{font-size:.73rem;font-weight:660;display:block;margin:0 0 5px}.settings select{font-size:.75rem;min-height:34px;width:100%;padding:4px 2px;border-radius:4px;border:1px solid #adb4a5;background:var(--cream)}.lyrow{line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;font:1rem/1.9 var(--serif)}.chordtext{color:#31583b;font-weight:700;font-size:.79em;background:#e5ebd8;border-radius:3px;padding:.15em .33em;margin-right:.18em;white-space:nowrap}.restlabel,.unk{font:.8rem var(--mono);color:#834522}.sectionname{color:#617048;text-transform:uppercase;font-size:.63rem;font-weight:700;letter-spacing:.12em;margin:9px 0 3px}.lyrow.gap{height:5px}.sheet .exports:last-child{margin-bottom:0}.emptyhint{font-size:.86rem;line-height:1.5;color:var(--muted);margin:10px 0}.emptyrack{grid-column:1/-1;color:#d7e2d3;font-size:.85rem;min-height:90px;display:flex;align-items:center}
+#editor{border:1px solid var(--line);background:var(--cream);border-radius:7px;padding:18px 24px;margin:0 0 20px}.editorhead{display:flex;justify-content:space-between;align-items:center;gap:14px}.editorbody{display:grid;grid-template-columns:2fr 1fr;gap:25px}.editorhead h2{margin:5px 0 15px}#editor input[type=text],textarea{border:1px solid #a3ae9b;border-radius:4px;padding:9px;width:100%;background:white;margin-bottom:10px}textarea{font:.83rem/1.65 var(--mono);resize:vertical}.hint,.filetools p{font-size:.78rem;line-height:1.55}.filetools{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.filetools h3,#guide h3{font-size:.92rem}.filetools p{max-width:34ch}.hint code{overflow-wrap:anywhere}#message:not(:empty),#invalid,#issues{background:#ecedda;border-left:3px solid #718541;padding:9px 12px;margin:10px 0;font-size:.81rem}#invalid,#issues{background:#faead5;border-color:#a55b2e}#issues ul{margin:5px 0;padding-left:20px}#guide{margin:18px 0 20px;border:1px solid var(--line);border-radius:6px}#guide summary{padding:14px 17px;cursor:pointer;font-weight:650;font-size:.93rem}#guide summary span{font-size:.76rem;color:var(--muted);font-weight:450;margin-left:6px}#guide>div{padding:0 17px 16px;max-width:78ch}#guide p{font-size:.84rem;margin:4px 0 11px}footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:15px 0 24px;color:var(--muted);font-size:.74rem}footer b{color:#79876a;padding:0 4px}footer>span:last-child{font-size:.6rem;letter-spacing:.1em}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}#printArea{display:none}
+@media(min-width:1100px){.diag{grid-template-columns:auto;position:relative}.diag svg{height:83px}.stageleft{padding:27px 33px 23px}.benchgrid{grid-template-columns:minmax(330px,.85fr) minmax(0,1.35fr);gap:40px}.shapepanel{padding:23px 30px 22px}}
+@media(max-width:800px){.wrap{width:calc(100% - 38px)}.stage{grid-template-columns:minmax(155px,.55fr) minmax(0,1.5fr)}.stageleft{padding:18px 12px}.shapepanel{padding:15px 13px}.diag{padding:6px 4px}.diag h3,.diag p{padding-left:3px}.benchgrid{gap:17px;grid-template-columns:.96fr 1.1fr}.sheet{padding:16px 14px}.settings{grid-template-columns:1fr 1fr}.settings>div:last-child{grid-column:1/-1}}
+@media(max-width:630px){.wrap{width:calc(100% - 28px)}.mastrow{min-height:53px;gap:12px}.edition{display:none}.intro{padding:23px 0 17px;align-items:flex-end;gap:8px}.intro p{font-size:.84rem;max-width:34ch}.primary{flex:none;min-height:39px;padding:6px 10px;font-size:.77rem}.primary span{display:none}.stage{display:block}.stageleft{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:11px 13px;border-right:0;border-bottom:1px solid #506859;min-height:72px}.stageleft .signal{position:absolute;right:12px;top:12px;font-size:.57rem}.frethead{order:0;gap:7px;padding:0}.fretNum{font-size:3.8rem}.frethead>span:last-child{font-size:.57rem;margin-bottom:5px}.stagefoot{margin-left:auto;align-self:flex-end;font-size:.58rem}.shapepanel{padding:12px}.panelhead{margin-bottom:9px}.shapepanel h2{font-size:1.35rem}.stagekicker{font-size:.55rem}#rack{gap:5px}.diag h3{font-size:1.14rem}.diag p{font-size:.54rem}.gdiagram{height:57px}.nodg{min-height:57px;font-size:.48rem}.benchgrid{display:flex;flex-direction:column;gap:17px;margin:13px 0}.compare{padding:10px 0 0}.settings{grid-template-columns:repeat(3,minmax(0,1fr))}.settings>div:last-child{grid-column:auto}.compare h2,.sheet h2{font-size:1.7rem}.desc{max-width:100%;font-size:.8rem}#fretRail{margin:11px 0 7px}.fretchoice{min-height:53px}.fretchoice .barwell{height:19px}.editorbody{grid-template-columns:1fr}.filetools{flex-direction:row;flex-wrap:wrap;align-items:center}.filetools p,.filetools h3{width:100%;max-width:none}#editor{padding:13px}.sheet{padding:15px}.settings label{font-size:.67rem}.intro h1{font-size:clamp(2.18rem,7.4vw,2.8rem)}}
+@media(max-width:360px){.wrap{width:calc(100% - 20px)}.fretchoice{font-size:.6rem}#fretRail{grid-template-columns:repeat(auto-fit,minmax(28px,1fr));gap:3px}.panelhead #rackMeta{font-size:.58rem}.diag p{font-size:.47rem}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+@page{margin:14mm;size:auto}
+@media print{:root,body{background:white!important;color:#111!important;font-size:10.5pt}.mast,main,.skip{display:none!important}#printArea{display:block!important}#printArea h1{font:700 23pt/1.2 var(--serif);letter-spacing:-.04em;margin:0 0 3mm}#printArea h2{font-size:14pt;margin:6mm 0 2mm}#printArea .printmeta{font:9pt/1.6 var(--mono);border-bottom:1px solid #666;padding-bottom:3mm;margin-bottom:3mm}#printArea .lyrow{font-size:11.5pt;line-height:1.7;break-inside:avoid}#printArea .sectionname{color:#111;break-after:avoid}#printArea .chordtext{border:1px solid #aab4a4;background:none;color:#111}#printArea .printRack{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm}#printArea .printcell{border:1px solid #aab4a4;padding:2mm;break-inside:avoid}#printArea .printcell h3{font-size:11pt}#printArea .printcell p{font:8pt var(--mono)}#printArea .gdiagram{color:#111;height:18mm}#printArea .nodg{color:#111;min-height:10mm}#printArea .prnote{margin-top:3mm;font-size:8pt}#printArea .pEmpty{font-size:11pt}}
+
+.legend{font:.64rem/1.4 var(--mono);color:#d5e0ca;margin:7px 0 0;letter-spacing:.015em}.legend b{color:#b1c394;font-weight:400;padding:0 3px}
+@media(max-width:630px){.legend{font-size:.57rem}}</style>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to workbench</a>
+<header class="mast">
+  <div class="wrap mastrow"><div class="wordmark"><svg class="sigil" viewBox="0 0 36 32" aria-hidden="true"><path d="M2 26 12 6h5L7 26zm10 0L22 6h5L17 26zm10 0L32 6h3L25 26z" fill="currentColor"/></svg><span>Fretflint</span></div><span class="edition"><i></i> OFFLINE GUITAR TOOLS</span><a href="#guide" id="guideLink">Field notes <span aria-hidden="true">↘</span></a></div>
+</header>
+<main class="wrap" id="workspace">
+  <div class="intro">
+    <div><div class="kicker">STANDARD TUNING <span>/</span> SIX STRINGS</div><h1>Capo workbench<span>.</span></h1><p>Find easier shapes without changing the sound of your song.</p></div>
+    <button class="primary" id="editBtn" type="button" aria-expanded="false" aria-controls="editor"><span aria-hidden="true">✎</span> Edit song</button>
+  </div>
+  <section id="editor" hidden aria-labelledby="inputTitle">
+    <div class="editorhead"><div><div class="kicker">SOURCE MATERIAL</div><h2 id="inputTitle">Your concert chart</h2></div><button type="button" id="doneBtn">Close editor</button></div>
+    <div class="editorbody"><div><label for="titleInput">Song title</label><input id="titleInput" maxlength="100" type="text" autocomplete="off">
+    <label for="chartInput">Chords and lyrics</label><textarea id="chartInput" rows="8" maxlength="30000" spellcheck="false" aria-describedby="syntaxHint"></textarea>
+    <p class="hint" id="syntaxHint">Put sounding chords in brackets: <code>[Ab]Keys by the [Eb]door</code>. Use <code>[Verse 1]</code> or <code>[Chorus]</code> for sections.</p></div>
+    <div class="filetools"><h3>Local files</h3><p>Open a UTF-8 text chart or a Fretflint session. Your files never leave this browser.</p>
+      <input type="file" id="importFile" accept=".txt,.cho,.chopro,.json,text/plain,application/json" hidden><button id="openFile" type="button">Open local file…</button>
+      <button id="saveFile" type="button">Save editable session</button><button id="demoBtn" class="linkbtn" type="button">Restore example</button><p class="hint">Edits stay in this tab until you save a session.</p>
+    </div></div>
+  </section>
+  <p role="status" id="message" aria-live="polite"></p>
+  <div id="invalid" role="alert" hidden></div>
+  <div id="results">
+    <section class="stage" aria-label="Selected capo position and shape diagrams">
+      <div class="stageleft"><span class="signal" id="modeWord">RECOMMENDED</span><div class="frethead"><span class="fretNum" id="fretNum">01</span><span>CAPO<br>FRET</span></div><div class="stagefoot"><span class="pin" aria-hidden="true"></span><span id="stageHint">Original pitch preserved</span></div></div>
+      <div class="shapepanel"><div class="panelhead"><div><div class="stagekicker">THE SHAPE RACK</div><h2 id="rackName">Play these shapes</h2></div><div id="rackMeta"></div></div>
+        <div id="rack" aria-label="Voicing diagrams"></div>
+        <p class="legend" id="rackLegend">Low E → high e <b>·</b> ○ open <b>·</b> × muted</p>
+        <div id="pages" hidden><button type="button" id="rackPrev" aria-label="Previous diagrams">←</button><span id="pageLabel"></span><button type="button" id="rackNext" aria-label="Next diagrams">→</button></div>
+      </div>
+    </section>
+    <div class="benchgrid">
+      <section class="compare" aria-labelledby="compareTitle">
+        <div class="kicker">01 <span>/</span> EXPLORE</div><h2 id="compareTitle">Compare positions</h2>
+        <p class="desc">Choose a fret to see its chord shapes. Taller bars mean more open shapes.</p>
+        <div id="fretRail" aria-label="Available capo positions"></div>
+        <div class="railkey"><span><i></i> Open chord cues</span><b id="openScore"></b></div>
+        <div class="summaryline" id="scoreLine"></div>
+        <button type="button" id="autoBtn" class="linkbtn">Use recommended position</button>
+        <div class="settings">
+          <div><label for="shift">Sounding shift</label><select id="shift"></select></div>
+          <div><label for="max">Highest capo</label><select id="max"></select></div>
+          <div><label for="spelling">Note spelling</label><select id="spelling"><option value="flat">Flats (♭)</option><option value="sharp">Sharps (♯)</option></select></div>
+        </div>
+      </section>
+      <section class="sheet" aria-labelledby="sheetTitle"><div class="sheettop"><div class="kicker">02 <span>/</span> PLAY SHEET</div><span id="sheetTag" class="sheetTag"></span></div>
+        <h2 id="sheetTitle"></h2><p class="sheetSub" id="sheetSub"></p>
+        <div id="lyrics" aria-label="Rewritten chart"></div>
+        <div id="issues" hidden></div>
+        <div class="exports"><button type="button" id="printBtn">Print / PDF</button><button type="button" id="textBtn">Download play sheet</button></div>
+      </section>
+    </div>
+  </div>
+  <details id="guide"><summary>Field notes <span>How the workbench works</span></summary><div>
+    <h3>The capo is not a key change.</h3><p>On a guitar in E A D G B E tuning, a capo raises every string by a semitone per fret. Fretflint lowers the written shapes by the same amount, including slash bass notes. Only the <strong>Sounding shift</strong> control changes the final pitch.</p>
+    <h3>How positions are ranked</h3><p>Each chord occurrence scores 0 for an open voicing, 1 for a movable power shape, 2 for a closed grip, or 4 without a known diagram. The lowest total wins; ties choose the lowest fret. These are heuristics, not a measure of your hands. An open shape can still be a stretch.</p>
+    <h3>Reading diagrams</h3><p>Strings run from low E on the left to high e on the right. A circle is an open string, × is muted. Dots show where to fret relative to the capo, not finger numbers. A small fret number marks a diagram starting above fret 1. Missing shapes stay on the play sheet; Fretflint never substitutes a different chord.</p>
+    <h3>Input and privacy</h3><p>Write chords inside square brackets. Major, minor, sevenths, several extensions, slash basses, and common section labels are supported. This is not a full ChordPro reader. Unrecognized bracketed symbols must be fixed before play-sheet export. Text edits are not autosaved. No sign-in, analytics, or network access.</p>
+  </div></details>
+  <footer><span>Fretflint <b> / </b> Guitar workbench</span><span>MADE FOR REHEARSAL</span></footer>
+</main>
+<section id="printArea"></section>
+<script>/* Fretflint: pure chord-sheet, voicing, and capo arithmetic. */
+const Fretflint = (() => {
+  'use strict';
+  const flat = ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+  const sharp = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  const base = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  const mod = n => ((n % 12) + 12) % 12;
+  const pitch = (letter, accidental='') => mod(base[letter] + (accidental === '#' ? 1 : accidental === 'b' ? -1 : 0));
+  const normal = s => s.replaceAll('♭','b').replaceAll('♯','#').replaceAll('−','-').replaceAll('Δ','maj').replaceAll('ø','m7b5').replaceAll('°','dim');
+  const aliases = new Map(Object.entries({'':'',maj:'',M:'',m:'m',min:'m','-':'m','7':'7',maj7:'maj7',M7:'maj7',m7:'m7',min7:'m7',sus:'sus4',sus2:'sus2',sus4:'sus4',add9:'add9','6':'6',m6:'m6','9':'9',m9:'m9',maj9:'maj9','11':'11','13':'13','5':'5',dim:'dim',dim7:'dim7',aug:'aug','+':'aug',m7b5:'m7b5','7sus4':'7sus4','7b9':'7b9','7#9':'7#9','7b5':'7b5','7#5':'7#5'}));
+  const limits = Object.freeze({chars:30000,lines:400,tokens:1200,bytes:200000});
+  function parseChord(raw) {
+    const m = /^([A-G])([#b]?)([^/]*?)(?:\/([A-G])([#b]?))?$/.exec(normal(raw.trim()));
+    if (!m || !aliases.has(m[3])) return null;
+    return {root:pitch(m[1],m[2]),quality:aliases.get(m[3]),bass:m[4] ? pitch(m[4],m[5]) : null};
+  }
+  const transpose = (c, n) => ({root:mod(c.root+n), quality:c.quality, bass:c.bass===null ? null : mod(c.bass+n)});
+  const code = c => c.root+':'+c.quality+':'+(c.bass===null ? '' : c.bass);
+  const format = (c,spelling='flat') => {const n=spelling==='sharp'?sharp:flat;return n[c.root]+c.quality+(c.bass!==null?'/'+n[c.bass]:'');};
+  const pretty = s => s.replaceAll('b','♭').replaceAll('#','♯');
+  const heading = /^(?:verse|chorus|pre[- ]?chorus|post[- ]?chorus|bridge|intro|outro|interlude|instrumental|refrain|solo|tag|coda|break|vamp|hook|turnaround)(?:\s+[\w -]{1,35})?$/i;
+  function parseSong(raw) {
+    if(typeof raw!=='string') throw Error('The chart must be plain text.');
+    if(raw.length>limits.chars) throw Error('Keep the chart under 30,001 characters.');
+    if(raw.trimStart().startsWith('FRETFLINT PLAY SHEET')) throw Error('This is an exported play sheet. Open the original concert chart or a saved session instead.');
+    const rows=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
+    if(rows.length>limits.lines) throw Error('Use at most 400 lines per chart.');
+    const warnings=[],lines=[],unique=new Map();
+    let marks=0,keys=0;
+    rows.forEach((row,i)=>{
+      const addWarning=(message)=>warnings.push({line:i+1,message});
+      const group=/^\s*\[([^[\]]+)\]\s*$/.exec(row);
+      if(group && heading.test(group[1].trim())) {lines.push({kind:'section',text:group[1].trim()});return;}
+      const parts=[];let pos=0;
+      for(const m of row.matchAll(/\[([^[\]]*)\]/g)){
+        const start=m.index,end=start+m[0].length;
+        if(start>pos)parts.push({kind:'text',text:row.slice(pos,start)});
+        if(++marks>limits.tokens)throw Error('Use at most 1,200 bracketed entries per chart.');
+        const chord=parseChord(m[1]);
+        if(chord){parts.push({kind:'chord',chord});keys++;const id=code(chord),record=unique.get(id);if(record)record.count++;else unique.set(id,{chord,count:1});}
+        else if(/^(?:N\.?C\.?)$/i.test(m[1].trim()))parts.push({kind:'rest',text:'N.C.'});
+        else {parts.push({kind:'unknown',text:m[0]});addWarning('Unrecognized '+m[0].slice(0,50));}
+        pos=end;
+      }
+      if(pos<row.length)parts.push({kind:'text',text:row.slice(pos)});
+      if(parts.some(p=>p.kind==='text'&&/[[\]]/.test(p.text)))addWarning('Check unmatched brackets.');
+      if(/^\s*\{[^}]*\}/.test(row))addWarning('Use a [Verse] heading or plain text, not a ChordPro directive.');
+      lines.push({kind:'line',parts});
+    });
+    return {lines,unique:[...unique.values()],warnings,keys};
+  }
+  // Strings run from the low E to the high e. -1 = mute; 0 = open.
+  const library=new Map();
+  function put(name,frets,kind='open'){const c=parseChord(name);library.set(code(c),{frets,kind});}
+  const open={
+    C:'x32010',A:'x02220',G:'320003',E:'022100',D:'xx0232',
+    Am:'x02210',Em:'022000',Dm:'xx0231',A7:'x02020',B7:'x21202',C7:'x32310',D7:'xx0212',E7:'020100',G7:'320001',
+    Cmaj7:'x32000',Amaj7:'x02120',Dmaj7:'xx0222',Fmaj7:'xx3210',Emaj7:'021100',Gmaj7:'320002',
+    Am7:'x02010',Em7:'022030',Dm7:'xx0211',Asus2:'x02200',Asus4:'x02230',Dsus2:'xx0230',Dsus4:'xx0233',Esus4:'022200',
+    Cadd9:'x32033',A6:'x02222',E6:'022120','C/G':'332010','G/B':'x20033','D/F#':'2x0232','D/A':'x00232','C/E':'032010','Am/E':'002210','G/D':'xx0003'
+  };
+  for(const [name,f] of Object.entries(open))put(name,Array.from(f,c=>c==='x'?-1:Number(c)));
+  const forms={
+    '':[[0,2,2,1,0,0],[-1,0,2,2,2,0]],m:[[0,2,2,0,0,0],[-1,0,2,2,1,0]],
+    '7':[[0,2,0,1,0,0],[-1,0,2,0,2,0]],m7:[[0,2,0,0,0,0],[-1,0,2,0,1,0]],
+    maj7:[[0,-1,1,1,0,-1],[-1,0,2,1,2,0]],
+    '5':[[0,2,2,-1,-1,-1],[-1,0,2,2,-1,-1]]};
+  for(const [q,banks] of Object.entries(forms))for(let pc=0;pc<12;pc++){
+    const chord={root:pc,quality:q,bass:null},id=code(chord);if(library.has(id))continue;
+    const x=mod(pc-4),y=mod(pc-9),k=x<=y?0:1,offset=k===0?x:y;
+    const kind=q==='5'?'movable':offset===0?'open':'closed';
+    const arr=banks[k].map(f=>f<0?-1:f+offset);
+    // Keep each family in its lower reachable position.
+    library.set(id,{frets:arr,kind});
+  }
+  function voicing(chord){return library.get(code(chord.bass===chord.root?{...chord,bass:null}:chord))||null;}
+  function positions(song,shift=0,max=7) {
+    if(!Number.isInteger(shift)||shift < -12||shift > 12||!Number.isInteger(max)||max<0||max>11)throw Error('Invalid transposition or fret limit.');
+    const out=[];
+    for(let fret=0;fret<=max;fret++){
+      const item={fret,open:0,closed:0,movable:0,unmapped:0,total:song.keys,weight:0};
+      for(const {chord,count} of song.unique){const v=voicing(transpose(chord,shift-fret));const k=v?v.kind:'unmapped';item[k]+=count;item.weight+=({open:0,movable:1,closed:2,unmapped:4})[k]*count;}
+      out.push(item);
+    }
+    return out;
+  }
+  const best = positions => positions.reduce((a,b)=>b.weight<a.weight?b:a);
+  const fingering = v => v.frets.map(f=>f<0?'×':String(f)).join(' ');
+  function convertRow(line,shift,fret,spelling){
+    if(line.kind==='section')return '['+line.text+']';
+    return line.parts.map(p=>p.kind==='chord'?'['+format(transpose(p.chord,shift-fret),spelling)+']':p.kind==='rest'?'[N.C.]':p.text).join('');
+  }
+  const demo=Object.freeze({title:'Low Winter Sun',raw:'[Verse 1]\n[Ab]Keys in the bowl, [Eb]boots by the door,\n[Fm]Low winter sun on the [Db]kitchen floor.\n\n[Chorus]\n[Ab]Hold that note till the [Eb]streetlights glow,\n[Fm]Count me in and [Db]take it slow.',shift:0,max:7,spelling:'flat',fret:null});
+  function session(data) {
+    if(!data||data.format!=='fretflint/1'||typeof data.title!=='string'||data.title.length>100||typeof data.raw!=='string')throw Error('Not a valid Fretflint session.');
+    const {title,raw,shift,max,spelling,fret}=data;
+    if(!Number.isInteger(shift)||shift < -12||shift>12||!Number.isInteger(max)||max<0||max>11||!['flat','sharp'].includes(spelling)||(fret!==null&&(!Number.isInteger(fret)||fret<0||fret>max)))throw Error('The session contains invalid capo or display settings.');
+    parseSong(raw);
+    return {title,raw,shift,max,spelling,fret};
+  }
+  function playText(data,song,fret){
+    if(!song.keys||song.warnings.length)throw Error('Resolve the chart before exporting a play sheet.');
+    const shift=data.shift,spelling=data.spelling,title=data.title.trim()||'Untitled chart';
+    return ['FRETFLINT PLAY SHEET',title,'Capo: '+fret+' | Sounding shift: '+(shift>0?'+':'')+shift+' semitone(s)','Chord symbols below are shapes relative to the capo.','',...song.lines.map(l=>convertRow(l,shift,fret,spelling)),'','SHAPE GUIDE  ·  low E to high e, relative to capo',...song.unique.map(({chord})=>{
+      const c=transpose(chord,shift-fret),v=voicing(c);
+      return format(c,spelling)+'  '+(v?fingering(v):'no diagram')+'  |  sounds '+format(transpose(chord,shift),spelling);
+    })].join('\n')+'\n';
+  }
+  return {limits,flat,sharp,mod,parseChord,transpose,code,format,pretty,parseSong,voicing,positions,best,fingering,convertRow,demo,session,playText};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=Fretflint;</script><script>(() => {
+  'use strict';
+  const F=Fretflint,$=id=>document.getElementById(id);
+  const e=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;};
+  const svgEl=(tag,a={})=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(a))n.setAttribute(k,v);return n;};
+  let state={...F.demo},song=null,rank=[],recommended=0,fret=0,page=0,dirty=false;
+  const totals=s=>s+' chord cue'+(s===1?'':'s');
+  const showChord=(c,n=0)=>F.pretty(F.format(F.transpose(c,n),state.spelling));
+  const tell=t=>{$('message').textContent=t;};
+  const opt=(sel,val,txt)=>{const a=e('option','',txt);a.value=val;sel.append(a);};
+  for(let n=-12;n<=12;n++)opt($('shift'),n,n===0?'No change':(n>0?'+':'')+n+(Math.abs(n)===1?' semitone':' semitones'));
+  for(let n=0;n<=11;n++)opt($('max'),n,n===0?'No capo':'Fret '+n);
+  function sync(){for(const [id,key] of Object.entries({titleInput:'title',chartInput:'raw',shift:'shift',max:'max',spelling:'spelling'}))$(id).value=state[key];}
+  function edit(open){
+    $('editor').hidden=!open;$('editBtn').setAttribute('aria-expanded',String(open));$('editBtn').lastChild.textContent=open?' Hide editor':' Edit song';
+    if(open)$('chartInput').focus({preventScroll:true});else $('editBtn').focus({preventScroll:true});
+  }
+  $('editBtn').addEventListener('click',()=>edit($('editor').hidden));$('doneBtn').addEventListener('click',()=>edit(false));
+  $('guideLink').addEventListener('click',()=>{$('guide').open=true;});
+  function board(v,name){
+    const start=Math.max(1,Math.min(...v.frets.filter(x=>x>0)));const high=Math.max(...v.frets);const first=high<=4?1:start;
+    const rows=Math.max(4,high-first+1),cell=10,x0=22,dx=10,y0=16;
+    const svg=svgEl('svg',{class:'gdiagram',viewBox:'0 0 94 '+(y0+rows*cell+6),role:'img','aria-label':name+' shape, low E to high e: '+F.fingering(v).replaceAll('×','mute')+'. Relative to capo.'});
+    for(let i=0;i<6;i++){const x=x0+dx*i;svg.append(svgEl('line',{x1:x,x2:x,y1:y0,y2:y0+rows*cell,stroke:'currentColor','stroke-opacity':'.55','stroke-width':i<3?'1.1':'.8'}));}
+    for(let j=0;j<=rows;j++){const y=y0+j*cell;svg.append(svgEl('line',{x1:x0,x2:x0+5*dx,y1:y,y2:y,stroke:'currentColor','stroke-opacity':j===0?'1':'.55','stroke-width':j===0&&first===1?2.6:.85}));}
+    if(first>1){const n=svgEl('text',{x:x0-5,y:y0+8,fill:'currentColor','text-anchor':'end','font-size':'8','font-family':'monospace'});n.textContent=first;svg.append(n);}
+    v.frets.forEach((f,i)=>{const x=x0+dx*i;
+      if(f===-1){svg.append(svgEl('path',{d:'M'+(x-2.2)+' 6l4.4 4.4m0-4.4L'+(x-2.2)+' 10.4',stroke:'currentColor','stroke-width':1.15,fill:'none'}));}
+      else if(!f)svg.append(svgEl('circle',{cx:x,cy:8,r:2.2,stroke:'currentColor','stroke-width':1.1,fill:'none'}));
+      else svg.append(svgEl('circle',{cx:x,cy:y0+cell*(f-first+.5),r:3.4,fill:'currentColor'}));
+    });return svg;
+  }
+  function card(entry,print=false){
+    const c=F.transpose(entry.chord,state.shift-fret),name=F.pretty(F.format(c,state.spelling)),v=F.voicing(c);
+    const box=e('div',print?'printcell':'diag');box.append(e('h3','',name),e('p','','sounds '+showChord(entry.chord,state.shift)));
+    if(v)box.append(board(v,name));else box.append(e('div','nodg','No diagram'));return box;
+  }
+  function fillRack(){
+    const maxPage=Math.max(0,Math.ceil(song.unique.length/4)-1);page=Math.max(0,Math.min(page,maxPage));
+    const nodes=song.unique.slice(page*4,page*4+4).map(x=>card(x));
+    $('rack').replaceChildren(...(nodes.length?nodes:[e('p','emptyrack','No chord shapes yet. Open the editor and add a chord in brackets.')]));
+    $('rackLegend').hidden=!song.unique.length;
+    const n=song.unique.length;$('rackMeta').textContent=n+' unique shape'+(n===1?'':'s');
+    $('pages').hidden=maxPage===0;$('pageLabel').textContent=(page+1)+' / '+(maxPage+1);
+    $('rackPrev').disabled=page===0;$('rackNext').disabled=page===maxPage;
+  }
+  $('rackPrev').addEventListener('click',()=>{if(page>0){page--;fillRack();if($('rackPrev').disabled)$('rackNext').focus();}});
+  $('rackNext').addEventListener('click',()=>{if(page*4+4<song.unique.length){page++;fillRack();if($('rackNext').disabled)$('rackPrev').focus();}});
+  function lyrics(){
+    const fragment=document.createDocumentFragment();
+    for(const row of song.lines){
+      if(row.kind==='section'){fragment.append(e('div','sectionname',row.text));continue;}
+      const line=e('div','lyrow'+(row.parts.length?'':' gap'));
+      for(const p of row.parts){if(p.kind==='text')line.append(document.createTextNode(p.text));
+        else if(p.kind==='chord')line.append(e('span','chordtext',showChord(p.chord,state.shift-fret)));
+        else line.append(e('span',p.kind==='unknown'?'unk':'restlabel',p.text));}
+      fragment.append(line);
+    }return fragment;
+  }
+  function renderRail(){
+    const active=document.activeElement, keep=active?.matches?.('.fretchoice');
+    const buttons=rank.map(p=>{
+      const b=e('button','fretchoice');b.type='button';b.dataset.fret=p.fret;
+      b.setAttribute('aria-pressed',String(p.fret===fret));
+      b.setAttribute('aria-label',(p.fret?'Capo fret '+p.fret:'Fret 0, no capo')+', '+p.open+' of '+song.keys+' open chord cues'+(p.fret===recommended?', recommended':''));
+      const well=e('span','barwell');well.setAttribute('aria-hidden','true');const bar=e('i');bar.style.setProperty('--score',(song.keys?100*p.open/song.keys:0)+'%');well.append(bar);
+      b.append(well,e('span','',p.fret));return b;
+    });
+    $('fretRail').replaceChildren(...buttons);
+    if(keep)buttons[fret]?.focus({preventScroll:true});
+  }
+  function choose(n){state.fret=n;dirty=true;page=0;render();$('fretRail').querySelector('[data-fret="'+fret+'"]')?.focus({preventScroll:true});}
+  $('fretRail').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)choose(Number(b.dataset.fret));});
+  $('fretRail').addEventListener('keydown',ev=>{if(!ev.target.closest('button'))return;const next=({ArrowLeft:fret-1,ArrowRight:fret+1,Home:0,End:state.max})[ev.key];if(next===undefined)return;ev.preventDefault();choose(Math.max(0,Math.min(state.max,next)));});
+  function shiftText(){return state.shift===0?'Original pitch preserved':(state.shift>0?'Up ':'Down ')+Math.abs(state.shift)+' semitone'+(Math.abs(state.shift)===1?'':'s');}
+  function render(){
+    let err='';try{song=F.parseSong(state.raw);rank=F.positions(song,state.shift,state.max);recommended=F.best(rank).fret;fret=state.fret===null?recommended:state.fret;}catch(ex){err=ex.message;song=null;}
+    $('invalid').hidden=!err;$('invalid').textContent=err;$('results').hidden=!!err;
+    if(err){$('printArea').replaceChildren();return;}
+    const blank=!song.keys,position=rank[fret],ok=!blank&&!song.warnings.length;
+    $('fretNum').textContent=blank?'··':String(fret).padStart(2,'0');
+    $('modeWord').textContent=blank?'AWAITING CHART':state.fret===null?'RECOMMENDED':'YOUR POSITION';$('stageHint').textContent=shiftText();
+    fillRack();renderRail();
+    $('openScore').textContent=position.open+' / '+song.keys;
+    $('scoreLine').textContent=blank?'Bracket a chord to compare positions.':[position.closed+' closed',position.movable+' movable',position.unmapped+' without a diagram'].join(' · ');
+    $('autoBtn').disabled=state.fret===null||blank;$('autoBtn').textContent=blank?'No position selected':state.fret===null?'Recommended position in use':'Use recommended position';
+    $('sheetTitle').textContent=state.title.trim()||'Untitled chart';$('sheetTag').textContent=blank?'NO CHORDS':fret?'CAPO '+fret:'NO CAPO';
+    $('sheetSub').textContent=blank?'Concert chart input':shiftText()+' · '+totals(song.keys);
+    $('lyrics').replaceChildren(...(!state.raw.trim()?[e('p','emptyhint','Your play sheet will appear here.')]:[lyrics()]));
+    $('issues').hidden=!song.warnings.length;
+    if(song.warnings.length){const note=e('div','','Edit the source to resolve '+song.warnings.length+' chart warning'+(song.warnings.length===1?'':'s')+' before exporting.');const ul=e('ul');
+      for(const x of song.warnings.slice(0,5))ul.append(e('li','','Line '+x.line+': '+x.message));if(song.warnings.length>5)ul.append(e('li','',(song.warnings.length-5)+' more.'));$('issues').replaceChildren(note,ul);}
+    else $('issues').replaceChildren();
+    $('printBtn').disabled=!ok;$('textBtn').disabled=!ok;
+  }
+  function printView(){
+    const area=$('printArea');area.replaceChildren();
+    if(!song||!song.keys||song.warnings.length){area.append(e('p','pEmpty','No printable chart. Add recognized chords and resolve warnings first.'));return;}
+    const top=e('h1','',state.title.trim()||'Untitled chart'),meta=e('p','printmeta','Capo '+fret+' · '+shiftText()+' · Play shapes relative to capo');
+    const shapes=e('div','printRack');for(const x of song.unique)shapes.append(card(x,true));
+    area.append(top,meta,lyrics(),e('h2','','Shape guide'),shapes,e('p','prnote','Strings: low E to high e. × muted · ○ open · dots relative to capo. Fretflint.'));
+  }
+  window.addEventListener('beforeprint',printView);$('printBtn').addEventListener('click',()=>{printView();window.print();});
+  $('autoBtn').addEventListener('click',()=>{state.fret=null;dirty=true;page=0;render();$('fretRail').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});tell('Recommended position selected.');});
+  for(const [id,key] of Object.entries({titleInput:'title',chartInput:'raw'}))$(id).addEventListener('input',()=>{state[key]=$(id).value;dirty=true;page=0;tell('');render();});
+  for(const key of ['shift','max','spelling'])$(key).addEventListener('change',()=>{state[key]=key==='spelling'?$(key).value:Number($(key).value);if(state.fret!==null&&state.fret>state.max)state.fret=null;dirty=true;page=0;tell('');render();});
+  const filename=()=>(state.title.trim()||'untitled').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,68)||'chart';
+  function download(content,name,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=e('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+  $('textBtn').addEventListener('click',()=>{if(!song||!song.keys||song.warnings.length)return;download(F.playText(state,song,fret),filename()+'-capo-'+fret+'.txt','text/plain;charset=utf-8');tell('Play sheet prepared for download.');});
+  $('saveFile').addEventListener('click',()=>{if(!song){tell('Resolve the chart size or format error before saving a session.');return;}download(JSON.stringify({format:'fretflint/1',...state},null,2)+'\n',filename()+'.fretflint.json','application/json');dirty=false;tell('Editable session prepared for download.');});
+  const canReplace=()=>!dirty||window.confirm('Replace the chart and settings in this tab? Save a session first if you want to keep them.');
+  $('openFile').addEventListener('click',()=>$('importFile').click());
+  $('importFile').addEventListener('change',async()=>{
+    const file=$('importFile').files[0];$('importFile').value='';if(!file)return;
+    try{if(file.size>F.limits.bytes)throw Error('Local files must be 200,000 bytes or smaller.');
+      const raw=await file.text();let next;
+      if(/\.json$/i.test(file.name)){try{next=F.session(JSON.parse(raw));}catch{throw Error('Invalid Fretflint JSON session. Your current chart is unchanged.');}}
+      else{F.parseSong(raw);next={...F.demo,title:file.name.replace(/\.[^.]+$/,'').slice(0,100),raw};}
+      if(!canReplace())return;state=next;dirty=false;page=0;sync();render();tell('Opened '+file.name+'.');
+    }catch(ex){tell(ex.message);}
+  });
+  $('demoBtn').addEventListener('click',()=>{if(!canReplace())return;state={...F.demo};dirty=false;page=0;sync();render();tell('Example concert chart restored.');});
+  sync();render();
+})();</script>
+</body></html>

@@ -1,0 +1,14 @@
+{
+  "name": "fretflint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline guitar capo planner and printable chord sheets.",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test tests/core.test.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
